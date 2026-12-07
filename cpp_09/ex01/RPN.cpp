@@ -100,7 +100,7 @@ bool    RPN::addNumber(const std::string& token)
     if (ss.fail())
         return false;
 
-    _numbers.push(number);
+    _numbers.push_back(number);
 
     return true;
 }
@@ -114,11 +114,11 @@ void    RPN::calculate(const char token)
     if (_numbers.size() < 2)
         throw std::runtime_error("insufficient operands");
 
-    b = _numbers.top();
-    _numbers.pop();
+    b = _numbers.back();
+    _numbers.pop_back();
 
-    a = _numbers.top();
-    _numbers.pop();
+    a = _numbers.back();
+    _numbers.pop_back();
 
     try
     {
@@ -136,7 +136,7 @@ void    RPN::calculate(const char token)
         throw;
     }
 
-    _numbers.push(result);
+    _numbers.push_back(result);
 }
 
 void    RPN::execute(const std::string numbers)
@@ -172,5 +172,5 @@ void    RPN::execute(const std::string numbers)
     else if (_numbers.size() == 0)
         throw std::runtime_error("empty expression");
 
-    std::cout << _numbers.top() << std::endl;
+    std::cout << _numbers.back() << std::endl;
 }

@@ -236,7 +236,6 @@ std::vector<Pairs>  PmergeMe::buildSequence(std::vector<Pairs>& winners,
 {
     std::vector<Pairs> sequence(winners);
     sequence.insert(sequence.begin(), pending[0]);
-    size_t processed = 1;
 
     size_t processed = 1;
     size_t previousJacob = 1;

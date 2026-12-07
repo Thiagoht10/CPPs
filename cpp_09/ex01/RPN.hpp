@@ -1,13 +1,13 @@
 #ifndef RPN_HPP
 #define RPN_HPP
 
-#include <stack>
+#include <list>
 #include <string>
 
 class RPN
 {
 private:
-    std::stack<int> _numbers;
+    std::list<int> _numbers;
     int _max;
     int _min;
 
